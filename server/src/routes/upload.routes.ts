@@ -11,7 +11,7 @@ class UploadRouter {
     }
 
     private initializeRoutes(): void {
-        this.router.post("/", Middleware.uploadMiddleware.single("file"), uploadController.uploadFile);
+        this.router.post("/", Middleware.uploadMiddleware.single("file"), uploadController.uploadFile, Middleware.handleMulterError);
         this.router.get("/", uploadController.getFile);
         this.router.get("/all", uploadController.getFiles);
         this.router.delete("/", uploadController.deleteFile);

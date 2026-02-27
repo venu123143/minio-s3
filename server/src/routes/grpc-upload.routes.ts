@@ -16,7 +16,7 @@ class GrpcUploadRouter {
          * @desc    Upload a single file via gRPC
          * @access  Public
          */
-        this.router.post("/single", Middleware.uploadMiddleware.single("file"), uploadFileViaGrpc);
+        this.router.post("/single", Middleware.uploadMiddleware.single("file"), uploadFileViaGrpc, Middleware.handleMulterError);
 
         /**
          * @route   POST /api/grpc-upload/multiple

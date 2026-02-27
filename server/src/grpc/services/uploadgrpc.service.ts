@@ -26,10 +26,8 @@ const uploadFile = async (
         // Create a client streaming call
         const call = uploadClient.uploadFile((error: grpc.ServiceError | null, response: UploadFileResponse) => {
             if (error) {
-                console.error('Upload failed:', error);
                 reject(error);
             } else {
-                console.log('Upload successful:', response);
                 resolve(response);
             }
         });
@@ -94,10 +92,8 @@ const uploadFileStream = async (
     return new Promise<UploadFileResponse>((resolve, reject) => {
         const call = uploadClient.uploadFile((error: grpc.ServiceError | null, response: UploadFileResponse) => {
             if (error) {
-                console.error('Upload failed:', error);
                 reject(error);
             } else {
-                console.log('Upload successful:', response);
                 resolve(response);
             }
         });
