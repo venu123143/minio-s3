@@ -3,11 +3,13 @@ import 'module-alias/register';
 import "dotenv/config";
 import config from "@/config/config";
 import { startGrpcServer, stopGrpcServer } from '@/grpc/server';
+import connectDB from "@/config/connection";
 
 class Server {
     private server!: grpc.Server;
 
     constructor() {
+        connectDB();
         this.server = startGrpcServer({ port: config.GRPC_PORT, host: config.GRPC_HOST });
     }
 

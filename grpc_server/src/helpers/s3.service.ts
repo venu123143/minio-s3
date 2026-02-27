@@ -127,7 +127,7 @@ export class S3Service {
         };
 
         await this.s3Client.send(new PutObjectCommand(params));
-        return this.buildCDNUrl(path);
+        return path;
     }
 
     public async uploadStream(
@@ -156,7 +156,7 @@ export class S3Service {
         };
 
         await this.s3Client.send(new PutObjectCommand(params));
-        return this.buildCDNUrl(path);
+        return path;
     }
     public async makeBucketPublic(bucketName: string): Promise<void> {
         try {

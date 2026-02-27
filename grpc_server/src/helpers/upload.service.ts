@@ -5,6 +5,8 @@ import path from "path";
 import s3Service from "@/helpers/s3.service";
 import { FolderNameEnum } from "@/helpers/s3.service";
 import { type UploadFileRequest, type UploadFileResponse } from "@/generated/upload";
+import uploadRepository from "@/repository/upload.repository"
+import config from "@/config/config";
 
 interface StreamState {
     fileName: string;
@@ -68,6 +70,16 @@ export class FileUploadService {
                 FolderNameEnum.FILES
             );
 
+            const fileDoc = await uploadRepository.createFile({
+                file_name: finalName,
+                original_name: state.fileName,
+                mime_type: state.mimeType || "application/octet-stream",
+                size: state.totalSize,
+                url: storagePath,
+                key: finalName,
+                bucket: config.S3.BUCKET_NAME,
+                is_deleted: false,
+            });
             callback(null, {
                 storage_path: storagePath,
                 file_size: state.totalSize,

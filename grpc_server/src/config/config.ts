@@ -38,6 +38,7 @@ interface Config {
     GRPC_PORT: number;
     GRPC_HOST: string;
     ENVIRONMENT: Environment,
+    MONGO_DATABASE_URL: string;
     S3: {
         ACCESS_KEY_ID: string;
         SECRET_KEY: string;
@@ -53,6 +54,7 @@ const config: Config = {
     GRPC_PORT: parseInt(process.env.GRPC_PORT || '50051'),
     GRPC_HOST: process.env.GRPC_HOST || '0.0.0.0',
     ENVIRONMENT: getEnvironment(),
+    MONGO_DATABASE_URL: process.env.MONGO_DATABASE_URL!,
     S3: {
         ACCESS_KEY_ID: process.env.S3_ACCESS_KEY_ID!,
         SECRET_KEY: process.env.S3_SECRET_KEY!,
