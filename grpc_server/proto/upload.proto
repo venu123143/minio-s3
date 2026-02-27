@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package fileupload;
+
+service FileService {
+  // Client streaming RPC
+  rpc UploadFile (stream UploadFileRequest) returns (UploadFileResponse);
+}
+
+message UploadFileRequest {
+  bytes chunk = 1;          // File chunk
+  string file_name = 2;     // Original file name
+  string mime_type = 3;     // MIME type
+}
+
+message UploadFileResponse {
+  string storage_path = 1;  // S3 key
+  int64 file_size = 2;
+  string file_type = 3;
+}
